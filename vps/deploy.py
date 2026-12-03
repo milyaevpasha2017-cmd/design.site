@@ -124,8 +124,8 @@ def main():
             try:
                 run('/usr/sbin/runuser', '-u', 'epiphany', '--', '/usr/bin/node',
                     str(previous / 'vps/backup.mjs'), str(DATABASE), str(temporary_backup))
-                os.replace(temporary_backup, backup_dir / temporary_backup.name)
-                os.chown(backup_dir / temporary_backup.name, 0, 0)
+                os.replace(temporary_backup, backup_dir / 'before-deploy.sqlite')
+                os.chown(backup_dir / 'before-deploy.sqlite', 0, 0)
             finally:
                 temporary_backup.unlink(missing_ok=True)
             if current.resolve() != previous:
@@ -141,6 +141,8 @@ def main():
                     if attempt == 14:
                         raise
                     time.sleep(1)
+            # Keep only the daily and baseline copies after a successful deployment.
+            (backup_dir / 'before-deploy.sqlite').unlink(missing_ok=True)
             print('Deployed commit ' + metadata['commit'], flush=True)
         except BaseException:
             if activated:
@@ -157,3 +159,4 @@ if __name__ == '__main__':
     signal.signal(signal.SIGALRM, lambda *_: (_ for _ in ()).throw(TimeoutError()))
     signal.alarm(600)
     main()
+

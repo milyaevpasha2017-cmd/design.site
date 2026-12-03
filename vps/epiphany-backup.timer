@@ -1,9 +1,10 @@
 [Unit]
-Description=Daily Epiphany database backup schedule
+Description=Epiphany backup at midnight in Tashkent (UTC+5)
 
 [Timer]
-OnCalendar=*-*-* 02:15:00 UTC
-RandomizedDelaySec=10m
+OnCalendar=*-*-* 00:00:00 Asia/Tashkent
+AccuracySec=1s
+RandomizedDelaySec=0
 Persistent=true
 Unit=epiphany-backup.service
 
