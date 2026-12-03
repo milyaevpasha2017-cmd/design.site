@@ -18,7 +18,8 @@ class PackageTest(unittest.TestCase):
             (root / '_site-vps').mkdir()
             (root / 'vps').mkdir()
             expected = ['setup-www.py', 'setup-telegram-relay.py', 'setup-telegram.py',
-                        'notification_config.py', 'telegram.mjs', 'server.mjs']
+                        'notification_config.py', 'telegram.mjs', 'server.mjs',
+                        'setup-backups.py', 'deploy.py', 'epiphany-backup.service', 'epiphany-backup.timer']
             for name in expected + ['server.env', 'private-key', 'unexpected.py']:
                 (root / 'vps' / name).write_text('fixture')
             archive = root / 'release.tar.gz'
